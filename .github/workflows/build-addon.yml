@@ -1,0 +1,24 @@
+name: Build MY WORLD ULTIMATE addon
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Behavior Pack
+        run: |
+          cd MyWorldUltimate_BP
+          zip -r ../MyWorldUltimate_BP.mcpack .
+          cd ..
+          mkdir -p release
+          zip -j release/MY-WORLD-ULTIMATE.mcaddon MyWorldUltimate_BP.mcpack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MY-WORLD-ULTIMATE-mcaddon
+          path: release/MY-WORLD-ULTIMATE.mcaddon
+          if-no-files-found: error

@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§eMY WORLD ULTIMATE buyruqlari: /function mw/setup, /function mw/spawn_kit, /function mw/survival_base, /function mw/farm_crop, /function mw/god_shulker, /function mw/admin_shulker, /function mw/boss_event, /function mw/rewards"}]}
